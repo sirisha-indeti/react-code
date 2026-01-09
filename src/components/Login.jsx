@@ -1,0 +1,40 @@
+import React, {useState} from 'react'
+import axios from 'axios'
+
+export default function Login() {
+    const [email, setEmail] = useState("")
+    const [password, setpassword] = useState("")
+    function handleLogin(e) {
+        e.preventDefault()
+        console.log(email, password)
+        axios.post("api",{email,password})
+        .then((res)=>{
+            console.log(res)
+        })
+        setEmail("")
+        setpassword("")
+    }
+    return (
+        <div>
+            <form onSubmit={handleLogin} className='form-container'>
+                <div className='form-field'>
+                    <label htmlFor="">Email</label>
+                    <input type="email"
+                        placeholder="enter email"
+                        name="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)} />
+                </div>
+                <div className='form-field'>
+                    <label htmlFor="" >password</label>
+                    <input type="password"
+                        name="password"
+                        value={password}
+                         placeholder="enter password"
+                    onChange={(e) => setpassword(e.target.value)}/>
+                </div>
+                <button>submit</button>
+            </form>
+        </div>
+    )
+}
